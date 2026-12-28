@@ -1,0 +1,1 @@
+export const rupiah = (angka) => 'Rp' + angka.toLocaleString('id-ID')
