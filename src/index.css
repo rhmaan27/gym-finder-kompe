@@ -1,10 +1,25 @@
 @import "tailwindcss";
 
 @theme {
+  /* Typography */
   --font-sans: "Inter", sans-serif;
   --font-serif: "Lora", serif;
+  --font-display: "Lora", serif;
+
+  /* Existing colors - keep for legacy components */
   --color-navy: #1b2b45;
   --color-cream: #faf8f5;
+
+  /* Warm Editorial Fitness */
+  --color-paper: #f3f0e8;
+  --color-ivory: #fcfaf5;
+  --color-ink: #222922;
+  --color-forest: #263a30;
+  --color-moss: #7c8066;
+  --color-clay: #b56d50;
+  --color-brass: #b89a62;
+  --color-line: #ddd6c9;
+  --color-muted: #79796e;
 }
 
 /* ruang scrollbar selalu disisihkan, halaman tidak bergeser saat modal dibuka */
