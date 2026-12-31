@@ -3,7 +3,13 @@ import { CheckChip } from './FilterUI'
 
 // Kotak cari yang dipakai di desktop (FilterBar) dan mobile (FilterPanel).
 // text-base di bawah lg mencegah iOS memperbesar halaman saat input difokuskan.
-export function SearchBox({ value, onChange, label, placeholder, autoFocus = false }) {
+export function SearchBox({
+  value,
+  onChange,
+  label,
+  placeholder,
+  autoFocus = false,
+}) {
   const inputRef = useRef(null)
 
   const onKeyDown = (e) => {
@@ -13,6 +19,7 @@ export function SearchBox({ value, onChange, label, placeholder, autoFocus = fal
       e.stopPropagation()
       onChange('')
     }
+
     // tombol "Cari" di keyboard HP menutup keyboard supaya hasil terlihat penuh
     if (e.key === 'Enter') e.currentTarget.blur()
   }
@@ -20,7 +27,7 @@ export function SearchBox({ value, onChange, label, placeholder, autoFocus = fal
   return (
     <div className="relative">
       <svg
-        className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+        className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)] transition-colors duration-300"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -50,7 +57,20 @@ export function SearchBox({ value, onChange, label, placeholder, autoFocus = fal
         onKeyDown={onKeyDown}
         aria-label={label}
         placeholder={placeholder}
-        className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-10 pr-11 text-base text-navy outline-none transition placeholder:text-slate-400 focus:border-navy lg:text-sm"
+        className="
+          w-full rounded-xl
+          border border-[var(--border)]
+          bg-[var(--surface-raised)]
+          py-3 pl-10 pr-11
+          text-base text-[var(--text-primary)]
+          outline-none
+          transition-[background-color,border-color,box-shadow,color]
+          duration-300
+          placeholder:text-[var(--text-muted)]
+          focus:border-[var(--text-muted)]
+          [html[data-theme='dark']_&]:focus:ring-[#8297B1]/20
+          lg:text-sm
+        "
       />
 
       {value && (
@@ -61,7 +81,15 @@ export function SearchBox({ value, onChange, label, placeholder, autoFocus = fal
             inputRef.current?.focus()
           }}
           aria-label="Hapus pencarian"
-          className="absolute right-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-slate-400 transition hover:bg-slate-100 hover:text-navy"
+          className="
+            absolute right-1.5 top-1/2
+            flex h-9 w-9 -translate-y-1/2
+            items-center justify-center rounded-full
+            text-[var(--text-muted)]
+            transition-colors duration-200
+            hover:bg-[var(--surface-hover)]
+            hover:text-[var(--text-primary)]
+          "
         >
           <svg
             className="h-4 w-4"
@@ -80,24 +108,48 @@ export function SearchBox({ value, onChange, label, placeholder, autoFocus = fal
   )
 }
 
-// Hasil dikelompokkan per kategori. Sengaja tanpa animasi masuk:
-// daftar ini berubah di setiap ketikan, jadi animasi hanya akan berkedip.
-// Chip memakai `key` nama alat, jadi React memakai ulang chip yang sama antar ketikan.
-export function EquipmentResults({ groups, total, term, selected, onToggle, onClear, dense = false }) {
+// Hasil dikelompokkan per kategori.
+// Sengaja tanpa animasi masuk karena daftar berubah di setiap ketikan.
+export function EquipmentResults({
+  groups,
+  total,
+  term,
+  selected,
+  onToggle,
+  onClear,
+  dense = false,
+}) {
   if (total === 0) {
     return (
       <div
         role="status"
-        className="rounded-xl border border-dashed border-slate-300 px-4 py-8 text-center"
+        className="
+          rounded-xl border border-dashed
+          border-[var(--border)]
+          bg-[var(--surface-raised)]
+          px-4 py-8 text-center
+          transition-colors duration-300
+        "
       >
-        <p className="break-words text-sm text-navy">Tidak ada alat yang cocok dengan “{term}”.</p>
-        <p className="mt-1 text-xs text-slate-500">
+        <p className="break-words text-sm text-[var(--text-primary)]">
+          Tidak ada alat yang cocok dengan “{term}”.
+        </p>
+
+        <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
           Coba kata lain, misalnya nama otot seperti “dada”, “punggung”, atau “kaki”.
         </p>
+
         <button
           type="button"
           onClick={onClear}
-          className="mt-3 text-xs text-sky-800 underline-offset-2 hover:underline"
+          className="
+            mt-3 text-xs font-medium
+            text-[var(--text-secondary)]
+            underline-offset-2
+            transition-colors
+            hover:text-[var(--text-primary)]
+            hover:underline
+          "
         >
           Hapus pencarian
         </button>
@@ -107,15 +159,23 @@ export function EquipmentResults({ groups, total, term, selected, onToggle, onCl
 
   return (
     <div>
-      <p role="status" className="text-xs text-slate-500">
+      <p
+        role="status"
+        className="text-xs text-[var(--text-secondary)]"
+      >
         {total} alat ditemukan
       </p>
+
       <div className="mt-3 space-y-4">
         {groups.map((g) => (
           <section key={g.title}>
-            <h4 className="mb-2 text-[11px] font-medium uppercase tracking-wider text-slate-400">
+            <h4 className="
+              mb-2 text-[11px] font-medium uppercase
+              tracking-wider text-[var(--text-muted)]
+            ">
               {[g.title, g.subtitle].filter(Boolean).join(' · ')}
             </h4>
+
             <div className={`flex flex-wrap ${dense ? 'gap-1.5' : 'gap-2'}`}>
               {g.items.map((item) => (
                 <CheckChip
