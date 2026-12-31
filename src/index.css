@@ -1,208 +1,941 @@
+
 @import "tailwindcss";
 
+/* =========================================
+   THEME - CALM NAVY & COOL GRAY
+========================================= */
+
 @theme {
-  /* Typography */
   --font-sans: "Inter", sans-serif;
   --font-serif: "Lora", serif;
   --font-display: "Lora", serif;
 
-  /* Existing colors - keep for legacy components */
-  --color-navy: #1b2b45;
-  --color-cream: #faf8f5;
+  --color-navy: #1b2942;
+  --color-midnight: #152238;
+  --color-slateblue: #526985;
+  --color-dustyblue: #8fa6c1;
 
-  /* Warm Editorial Fitness */
-  --color-paper: #f3f0e8;
-  --color-ivory: #fcfaf5;
-  --color-ink: #222922;
-  --color-forest: #263a30;
-  --color-moss: #7c8066;
-  --color-clay: #b56d50;
-  --color-brass: #b89a62;
-  --color-line: #ddd6c9;
-  --color-muted: #79796e;
+  --color-steel: #64748b;
+  --color-silver: #a8b1be;
+  --color-mist: #e6eaf0;
+  --color-cloud: #f7f9fc;
+
+  --color-ink: #1d2939;
+  --color-muted: #68778b;
+  --color-line: #d8e0ea;
+
+  --color-cream: #f7f9fc;
+  --color-paper: #f7f9fc;
+  --color-ivory: #ffffff;
+  --color-forest: #1e2a44;
+  --color-moss: #526985;
+  --color-clay: #8fa6c1;
+  --color-brass: #a8b1be;
 }
 
-/* ruang scrollbar selalu disisihkan, halaman tidak bergeser saat modal dibuka */
+/* =========================================
+   GLOBAL THEME - LIGHT MODE
+========================================= */
+
+:root {
+  color-scheme: light;
+
+  /* Background & surfaces */
+  --page-bg: #f2f5f9;
+  --surface: #ffffff;
+  --surface-secondary: #e9eef4;
+  --surface-raised: #f6f8fb;
+  --surface-hover: #edf2f7;
+
+  /* Text */
+  --text-primary: #26364b;
+  --text-secondary: #526985;
+  --text-muted: #718096;
+  --text-subtle: #8c9aad;
+
+  /* Border */
+  --border: #d8e0ea;
+  --border-soft: #e8edf3;
+
+  /* Accent */
+  --accent: #526985;
+  --accent-hover: #354d6c;
+
+  /* Primary button */
+  --button-primary-bg: #263b56;
+  --button-primary-text: #f2f5f9;
+  --button-primary-hover: #354d6c;
+
+  /* Secondary button */
+  --button-secondary-bg: #e5ebf2;
+  --button-secondary-text: #354a64;
+  --button-secondary-hover: #d8e1ec;
+
+  /* Input */
+  --input-bg: #ffffff;
+  --input-text: #26364b;
+  --input-placeholder: #8c9aad;
+  --input-border: #d8e0ea;
+  --input-focus: #8fa6c1;
+
+  /* Filter */
+  --filter-bg: #ffffff;
+  --filter-option-bg: #f2f5f9;
+  --filter-option-hover: #e5ebf2;
+  --filter-active-bg: #263b56;
+  --filter-active-text: #f2f5f9;
+
+  /* Card */
+  --card-shadow: 0 3px 14px rgba(27, 41, 66, 0.045);
+  --card-shadow-hover: 0 16px 32px rgba(27, 41, 66, 0.10);
+  --card-hover-border: #a8b1be;
+  --focus-ring: #8fa6c1;
+
+  /* How it works - Light Mode */
+  --step-bg: rgba(247, 249, 252, 0.9);
+  --step-hover-bg: #ffffff;
+  --step-border: #d5dee9;
+  --step-hover-border: #a8b1be;
+
+  --step-number-bg: #e5ebf2;
+  --step-number-hover: #d5e0ec;
+  --step-number-text: #526985;
+  --step-number-hover-text: #1b2942;
+
+  /* Arrow */
+--step-arrow-hover: #e5ebf2;
+--step-arrow-hover-text: #354a64;
+
+  /* Scrollbar */
+  --scrollbar-thumb: #c4cfdd;
+  --scrollbar-thumb-hover: #8fa6c1;
+}
+
+/* =========================================
+   DARK THEME
+========================================= */
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Background & surfaces */
+  --page-bg: #222f40;
+  --surface: #27364a;
+  --surface-secondary: #2d3d52;
+  --surface-raised: #34465d;
+  --surface-hover: #3b4e65;
+
+  /* Text */
+  --text-primary: #d2dce8;
+  --text-secondary: #b2c0d1;
+  --text-muted: #9baabe;
+  --text-subtle: #8798ad;
+
+  /* Border */
+  --border: #3a4b60;
+  --border-soft: #34465b;
+
+  /* Accent */
+  --accent: #b2c0d1;
+  --accent-hover: #d2dce8;
+
+  /* Primary button */
+  --button-primary-bg: #c0ccda;
+  --button-primary-text: #29384c;
+  --button-primary-hover: #d0dae5;
+
+  /* Secondary button */
+  --button-secondary-bg: #34465d;
+  --button-secondary-text: #d2dce8;
+  --button-secondary-hover: #3b4e65;
+
+  /* Input */
+  --input-bg: #27364a;
+  --input-text: #d2dce8;
+  --input-placeholder: #8798ad;
+  --input-border: #3a4b60;
+  --input-focus: #7189a6;
+
+  /* Filter */
+  --filter-bg: #27364a;
+  --filter-option-bg: #34465d;
+  --filter-option-hover: #3b4e65;
+  --filter-active-bg: #c0ccda;
+  --filter-active-text: #29384c;
+
+  /* Card */
+  --card-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+  --card-shadow-hover: 0 16px 32px rgba(0, 0, 0, 0.20);
+  --card-hover-border: #536982;
+  --focus-ring: #7189a6;
+
+  /* How it works - Dark Mode */
+  --step-bg: #27364a;
+  --step-hover-bg: #34465d;
+  --step-border: #3a4b60;
+  --step-hover-border: #536982;
+
+  --step-number-bg: #35465b;
+  --step-number-hover: #536982;
+  --step-number-text: #d2dce8;
+  --step-number-hover-text: #ffffff;
+
+  /* Arrow */
+  --step-arrow-hover: #536982;
+  --step-arrow-hover-text: #ffffff;
+
+  /* Scrollbar */
+  --scrollbar-thumb: #536982;
+  --scrollbar-thumb-hover: #7189a6;
+}
+
+/* =========================================
+   GLOBAL ELEMENTS
+========================================= */
+
 html {
   scrollbar-gutter: stable;
+  background-color: var(--page-bg);
+  transition: background-color 350ms ease;
 }
 
 body {
-  @apply bg-cream font-sans text-slate-700;
+  @apply font-sans;
+
+  min-height: 100vh;
+  background-color: var(--page-bg);
+  color: var(--text-primary);
+
+  transition:
+    background-color 350ms ease,
+    color 350ms ease;
 }
 
-@keyframes fade-in { from { opacity: 0 } to { opacity: 1 } }
-@keyframes fade-out { from { opacity: 1 } to { opacity: 0 } }
+/* =========================================
+   GENERAL FADE ANIMATIONS
+========================================= */
 
-/* mobile: lembar naik dari bawah */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.anim-fade-in {
+  animation: fade-in 200ms ease-out;
+}
+
+.anim-fade-out {
+  animation: fade-out 200ms ease-in both;
+}
+
+/* =========================================
+   MOBILE SHEET ANIMATIONS
+========================================= */
+
 @keyframes sheet-in {
-  from { transform: translateY(100%) }
-  to { transform: none }
+  from { transform: translateY(100%); }
+  to { transform: none; }
 }
+
 @keyframes sheet-out {
-  from { transform: none }
-  to { transform: translateY(100%) }
+  from { transform: none; }
+  to { transform: translateY(100%); }
 }
 
-/* desktop: kartu muncul di tengah */
+.anim-sheet-in {
+  animation: sheet-in 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.anim-sheet-out {
+  animation: sheet-out 220ms ease-in both;
+}
+
+/* =========================================
+   MODAL ANIMATIONS
+========================================= */
+
 @keyframes pop-in {
-  from { opacity: 0; transform: translateY(16px) scale(0.97) }
-  to { opacity: 1; transform: none }
-}
-@keyframes pop-out {
-  from { opacity: 1; transform: none }
-  to { opacity: 0; transform: translateY(16px) scale(0.97) }
-}
-
-.anim-fade-in { animation: fade-in 200ms ease-out }
-.anim-fade-out { animation: fade-out 200ms ease-in both }
-.anim-pop-in { animation: sheet-in 320ms cubic-bezier(0.16, 1, 0.3, 1) }
-.anim-pop-out { animation: sheet-out 220ms ease-in both }
-
-@media (min-width: 640px) {
-  .anim-pop-in { animation: pop-in 280ms cubic-bezier(0.16, 1, 0.3, 1) }
-  .anim-pop-out { animation: pop-out 200ms ease-in both }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .anim-fade-in, .anim-fade-out, .anim-pop-in, .anim-pop-out {
-    animation-duration: 1ms;
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
-.anim-sheet-in { animation: sheet-in 320ms cubic-bezier(0.16, 1, 0.3, 1) }
-.anim-sheet-out { animation: sheet-out 220ms ease-in both }
-
-@media (prefers-reduced-motion: reduce) {
-  .anim-sheet-in, .anim-sheet-out { animation-duration: 1ms }
+@keyframes pop-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
 }
+
+.anim-pop-in {
+  animation: sheet-in 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.anim-pop-out {
+  animation: sheet-out 220ms ease-in both;
+}
+
+@media (min-width: 640px) {
+  .anim-pop-in {
+    animation: pop-in 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .anim-pop-out {
+    animation: pop-out 200ms ease-in both;
+  }
+}
+
+/* =========================================
+   DROPDOWN ANIMATION
+========================================= */
 
 @keyframes drop-in {
-  from { opacity: 0; transform: translateY(-6px) scale(0.98) }
-  to { opacity: 1; transform: none }
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
-.anim-drop-in { animation: drop-in 180ms cubic-bezier(0.16, 1, 0.3, 1) }
 
-@media (prefers-reduced-motion: reduce) {
-  .anim-drop-in { animation-duration: 1ms }
+.anim-drop-in {
+  animation: drop-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* scrollbar tipis dan lembut: modal, lembar filter, dan halaman */
+/* =========================================
+   SCROLLBAR
+========================================= */
+
 html::-webkit-scrollbar,
 .scroll-soft::-webkit-scrollbar {
   width: 10px;
   height: 10px;
 }
+
 html::-webkit-scrollbar-track,
 .scroll-soft::-webkit-scrollbar-track {
   background: transparent;
 }
+
 html::-webkit-scrollbar-thumb,
 .scroll-soft::-webkit-scrollbar-thumb {
-  background-color: #cbd5e1;
+  background-color: var(--scrollbar-thumb);
   border: 2px solid transparent;
   background-clip: padding-box;
   border-radius: 9999px;
 }
+
 html::-webkit-scrollbar-thumb:hover,
 .scroll-soft::-webkit-scrollbar-thumb:hover {
-  background-color: #94a3b8;
+  background-color: var(--scrollbar-thumb-hover);
 }
 
-/* Firefox */
 @supports not selector(::-webkit-scrollbar) {
   html,
   .scroll-soft {
     scrollbar-width: thin;
-    scrollbar-color: #cbd5e1 transparent;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
   }
 }
 
-/* sembunyikan scrollbar bawaan (indikator diganti komponen ScrollArea) */
 .scroll-none {
   scrollbar-width: none;
 }
+
 .scroll-none::-webkit-scrollbar {
   display: none;
 }
 
+/* =========================================
+   PANEL ANIMATION
+========================================= */
+
 @keyframes pane-in {
-  from { opacity: 0; transform: translateX(10px) }
-  to { opacity: 1; transform: none }
-}
-@keyframes chip-in {
-  from { opacity: 0; transform: translateY(6px) scale(0.97) }
-  to { opacity: 1; transform: none }
-}
-
-.anim-pane-in { animation: pane-in 240ms cubic-bezier(0.16, 1, 0.3, 1) both }
-.anim-chip-in { animation: chip-in 260ms cubic-bezier(0.16, 1, 0.3, 1) both }
-
-@media (prefers-reduced-motion: reduce) {
-  .anim-pane-in, .anim-chip-in {
-    animation-duration: 1ms;
-    animation-delay: 0ms !important;
+  from {
+    opacity: 0;
+    transform: translateX(10px);
   }
-}
-
-/* buka accordion: fade ringan, tanpa animasi tinggi.
-   animasi masuk sengaja tanpa fill-mode: keadaan akhirnya sama dengan keadaan normal,
-   jadi elemen tidak ditahan sebagai layer GPU setelah animasi selesai (hemat memori di HP) */
-@keyframes expand-in {
-  from { opacity: 0; transform: translateY(-4px) }
-  to { opacity: 1; transform: none }
-}
-.anim-expand { animation: expand-in 180ms ease-out }
-
-@media (prefers-reduced-motion: reduce) {
-  .anim-expand { animation-duration: 1ms }
-}
-
-/* muncul saat scroll: hanya opacity dan transform (jalan di GPU, tidak memicu layout ulang) */
-.reveal {
-  opacity: 0;
-  transform: translateY(16px);
-  transition:
-    opacity 500ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-.reveal[data-visible='true'] {
-  opacity: 1;
-  transform: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .reveal {
+  to {
     opacity: 1;
     transform: none;
-    transition: none;
   }
 }
 
-/* garis hero: tergambar sekali (3 detik), lalu bergeser halus mengikuti kursor */
+.anim-pane-in {
+  animation: pane-in 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* =========================================
+   CHIP ANIMATION
+========================================= */
+
+@keyframes chip-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.anim-chip-in {
+  animation: chip-in 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* =========================================
+   ACCORDION ANIMATION
+========================================= */
+
+@keyframes expand-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.anim-expand {
+  animation: expand-in 180ms ease-out;
+}
+
+/* =========================================
+   GENERAL SCROLL REVEAL
+========================================= */
+
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+}
+
+@keyframes reveal-slide-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.reveal[data-visible='true'] {
+  animation: reveal-slide-up 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+/* =========================================
+   GYM CARD REVEAL
+========================================= */
+
+@keyframes reveal-card-landing {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 34px, 0) scale(0.985);
+  }
+  52% {
+    opacity: 1;
+    transform: translate3d(0, -7px, 0) scale(1.008);
+  }
+  72% {
+    transform: translate3d(0, 4px, 0) scale(0.997);
+  }
+  88% {
+    transform: translate3d(0, -1px, 0) scale(1.001);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.reveal.reveal-card[data-visible='true'] {
+  animation: reveal-card-landing 1000ms cubic-bezier(0.22, 0.8, 0.2, 1) both;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+/* =========================================
+   HOW IT WORKS - SOFT LIFT & BLUE GLOW
+========================================= */
+
+.step-card {
+  transform: translate3d(0, 0, 0);
+
+  background-color: var(--step-bg);
+  border-color: var(--step-border);
+  color: var(--text-primary);
+
+  box-shadow: var(--card-shadow);
+
+  transition:
+    transform 700ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 500ms ease,
+    border-color 600ms ease,
+    box-shadow 700ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 350ms ease;
+}
+
+.step-card:hover,
+.step-card:focus-within {
+  transform: translate3d(0, -5px, 0);
+
+  background-color: var(--step-hover-bg);
+  border-color: var(--step-hover-border);
+
+  box-shadow:
+    0 0 0 1px rgba(143, 166, 193, 0.12),
+    0 0 24px rgba(143, 166, 193, 0.12),
+    var(--card-shadow-hover);
+}
+
+/* Number Box */
+
+.step-card-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: var(--step-number-bg);
+  color: var(--step-number-text);
+
+  opacity: 1;
+  visibility: visible;
+
+  transition:
+    background-color 350ms ease,
+    color 350ms ease,
+    transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.step-card:hover .step-card-number,
+.step-card:focus-within .step-card-number {
+  background-color: var(--step-number-hover);
+  color: var(--step-number-hover-text);
+}
+
+/* =========================================
+   STEP CARD ARROW
+========================================= */
+
+.step-card-arrow {
+  color: var(--text-secondary);
+
+  transition:
+    color 500ms ease,
+    background-color 500ms ease,
+    border-color 500ms ease,
+    transform 700ms cubic-bezier(0.16, 1, 0.36, 1);
+}
+
+.step-card:hover .step-card-arrow,
+.step-card:focus-within .step-card-arrow {
+  color: var(--step-arrow-hover-text);
+  background-color: var(--step-arrow-hover);
+  border-color: var(--step-arrow-hover);
+
+  transform: translate3d(3px, 0, 0);
+}
+
+/* =========================================
+   HERO - TOP TO BOTTOM WAVE REVEAL
+========================================= */
+
+@keyframes hero-wave-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-intro {
+  opacity: 0;
+  animation: hero-wave-up 650ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+}
+
+.hero-title-line {
+  display: block;
+  opacity: 0;
+  animation: hero-wave-up 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-title-line-1 { animation-delay: 100ms; }
+.hero-title-line-2 { animation-delay: 245ms; }
+.hero-title-line-3 { animation-delay: 390ms; }
+
+/* Description */
+
+@keyframes hero-subtle-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-description {
+  animation: hero-subtle-in 650ms cubic-bezier(0.22, 1, 0.36, 1) 480ms both;
+}
+
+/* =========================================
+   HERO CTA ENTRANCE
+========================================= */
+
+.hero-action-primary {
+  width: fit-content;
+  opacity: 0;
+  animation: hero-wave-up 650ms cubic-bezier(0.22, 1, 0.36, 1) 700ms both;
+}
+
+.hero-action-secondary {
+  opacity: 0;
+  animation: hero-wave-up 650ms cubic-bezier(0.22, 1, 0.36, 1) 800ms both;
+}
+
+.hero-bottom-copy {
+  animation: hero-subtle-in 650ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both;
+}
+
+.hero-bottom-subcopy {
+  animation: hero-subtle-in 700ms cubic-bezier(0.16, 1, 0.3, 1) 300ms both;
+}
+
+/* =========================================
+   HERO CTA - SOFT LIFT & SUBTLE GLOW
+========================================= */
+
+.hero-cta-button {
+  transform: translate3d(0, 0, 0);
+
+  box-shadow: 0 5px 16px rgba(8, 18, 35, 0.12);
+
+  transition:
+    transform 800ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 800ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-cta-button:hover {
+  transform: translate3d(0, -4px, 0);
+  background-color: #ffffff;
+
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.25),
+    0 0 28px rgba(143, 166, 193, 0.36),
+    0 16px 36px rgba(8, 18, 35, 0.18);
+}
+
+.hero-cta-button:active {
+  transform: translate3d(0, -1px, 0);
+
+  box-shadow:
+    0 0 16px rgba(184, 199, 217, 0.2),
+    0 5px 14px rgba(8, 18, 35, 0.12);
+}
+
+/* =========================================
+   HERO LINE - EXISTING ANIMATION
+========================================= */
+
 .hero-line svg {
   transform: translate3d(var(--px, 0px), var(--py, 0px), 0);
   transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
 }
+
 .hero-line-wave {
-  transform: translate3d(calc(var(--px, 0px) * -0.6), calc(var(--py, 0px) * -0.6), 0);
+  transform: translate3d(
+    calc(var(--px, 0px) * -0.6),
+    calc(var(--py, 0px) * -0.6),
+    0
+  );
+
   transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
 }
+
 .hero-line path {
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
-  /* both: garis tersembunyi selama delay, tidak berkedip sebelum mulai */
   animation: draw-line 3s ease-out both;
 }
+
 .hero-line-pulse { animation-delay: 100ms; }
 .hero-line-wave { animation-delay: 500ms; }
 
 @keyframes draw-line {
-  from { stroke-dashoffset: 1 }
-  to { stroke-dashoffset: 0 }
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
 }
 
+/* =========================================
+   RESULTS SUMMARY - TOP TO BOTTOM WAVE
+========================================= */
+
+@keyframes results-wave-down {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.results-wave-in {
+  opacity: 0;
+  animation: results-wave-down 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: opacity, transform;
+}
+
+/* =========================================
+   FILTER - TOP TO BOTTOM WAVE
+========================================= */
+
+@keyframes filter-wave-down {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.filter-wave-in {
+  opacity: 0;
+  animation: filter-wave-down 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: opacity, transform;
+}
+
+/* =========================================
+   ROTATING ORBIT DECORATION
+========================================= */
+
+@keyframes rotate-dots {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-rotate-dots {
+  animation: rotate-dots 45s linear infinite;
+}
+
+/* =========================================
+   FILTER CONTENT - SLIDE UP WAVE
+========================================= */
+
+@keyframes filter-row-slide-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.filter-row-wave {
+  opacity: 0;
+  animation: filter-row-slide-up 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.filter-content-open {
+  animation: none;
+}
+
+/* =========================================
+   FILTER OPTION - SLIDE DOWN WAVE
+========================================= */
+
+@keyframes filter-option-slide-down {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.filter-option-wave {
+  opacity: 0;
+  animation: filter-option-slide-down 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+/* =========================================
+   DESKTOP FILTER - CLOSE ANIMATION
+========================================= */
+
+@keyframes filter-panel-drop-out {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0);
+  }
+}
+
+.anim-drop-out {
+  transform-origin: top center;
+  animation: filter-panel-drop-out 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  pointer-events: none;
+}
+
+/* =========================================
+   EQUIPMENT PANEL - LIGHT ENTRANCE
+========================================= */
+
+@keyframes equipment-panel-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.equipment-panel-enter {
+  animation: equipment-panel-enter 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.equipment-panel-shell .anim-pane-in {
+  animation: none !important;
+  opacity: 1;
+  transform: none;
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
 @media (prefers-reduced-motion: reduce) {
-  .hero-line path { animation-duration: 1ms; animation-delay: 0ms }
+  html,
+  body {
+    transition: none;
+  }
+
+  .anim-drop-in,
+  .results-wave-in,
+  .filter-wave-in,
+  .filter-row-wave,
+  .filter-option-wave,
+  .equipment-panel-enter {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .anim-fade-in,
+  .anim-fade-out,
+  .anim-pop-in,
+  .anim-pop-out,
+  .anim-sheet-in,
+  .anim-sheet-out,
+  .anim-drop-in,
+  .anim-pane-in,
+  .anim-chip-in,
+  .anim-expand {
+    animation-duration: 1ms;
+    animation-delay: 0ms !important;
+  }
+
+  .reveal,
+  .reveal[data-visible='true'],
+  .reveal.reveal-card[data-visible='true'] {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .step-card,
+  .step-card-number,
+  .step-card-arrow {
+    transition: none;
+  }
+
+  .step-card:hover,
+  .step-card:focus-within {
+    transform: none;
+  }
+
+  .step-card:hover .step-card-arrow,
+  .step-card:focus-within .step-card-arrow {
+    transform: none;
+  }
+
+  .hero-intro,
+  .hero-title-line,
+  .hero-description,
+  .hero-action-primary,
+  .hero-action-secondary,
+  .hero-bottom-copy,
+  .hero-bottom-subcopy {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero-cta-button {
+    transition: none;
+  }
+
+  .hero-cta-button:hover,
+  .hero-cta-button:active {
+    transform: none;
+  }
+
+  .hero-line path {
+    animation-duration: 1ms;
+    animation-delay: 0ms;
+  }
+
+  .hero-line svg,
+  .hero-line-wave {
+    transition: none;
+  }
+
+  .animate-rotate-dots {
+    animation: none;
+  }
+
+  .equipment-panel-shell .anim-pane-in {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
 }
